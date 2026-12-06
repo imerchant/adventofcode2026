@@ -1,8 +1,6 @@
-﻿namespace AdventOfCode2026.Tests;
+﻿using AdventOfCode2026.Day01;
 
-using AdventOfCode2026.Day01;
-using AdventOfCode2026.Inputs;
-using FluentAssertions;
+namespace AdventOfCode2026.Tests;
 
 public class Day01Solutions
 {
