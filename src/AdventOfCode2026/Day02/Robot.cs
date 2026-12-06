@@ -1,6 +1,6 @@
 namespace AdventOfCode2026.Day02;
 
-public class Robot(string program)
+public class Robot(IEnumerable<char> program)
 {
     public Waypoint Position { get; private set; } = Waypoint.r;
 
@@ -11,6 +11,11 @@ public class Robot(string program)
     public static int Distance(Waypoint start, Waypoint destination) => destination > start
         ? destination - start
         : destination + 6 - start;
+
+    public static IEnumerable<char> Rearrange(string program)
+    {
+        return program.OrderByDescending(c => c == 'r' ? 7 : (int)Enum.Parse<Waypoint>($"{c}"));
+    }
 
     public int Step()
     {

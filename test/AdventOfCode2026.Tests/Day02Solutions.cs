@@ -8,6 +8,8 @@ public class Day02Solutions
     public void Puzzle1_RobotWalksCorrectly()
     {
         new Robot(Input.Day02).Walk().Should().Be(3625L);
+
+        new Robot(Robot.Rearrange(Input.Day02)).Walk().Should().Be(6007L);
     }
 
     [Theory]
@@ -29,5 +31,13 @@ public class Day02Solutions
     public void Robot_WalksCorrectly(string program, int expectedDistance)
     {
         new Robot(program).Walk().Should().Be(expectedDistance);
+    }
+
+    [Theory]
+    [InlineData("vrvbvg", 33)]
+    public void Robot_RearrangesCorrectly(string program, int expectedDistance)
+    {
+        var rearranged = Robot.Rearrange(program);
+        new Robot(rearranged).Walk().Should().Be(expectedDistance);
     }
 }
